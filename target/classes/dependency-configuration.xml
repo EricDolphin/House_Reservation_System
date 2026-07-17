@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+    Define "beans" here.
+    A bean definition registers an instance of a data type with the DI container.
+    -->
+    <bean id="guestRepository" class="learn.reserving.data.GuestFileRepository">
+        <constructor-arg value="./data/guests.csv"/>
+    </bean>
+    <bean id="hostRepository" class="learn.reserving.data.HostFileRepository">
+        <constructor-arg value="./data/hosts.csv"/>
+    </bean>
+    <bean id="reservationRepository" class="learn.reserving.data.ReservationFileRepository">
+        <constructor-arg value="./data/reservations/"/>
+    </bean>
+    <bean id="reservationService" class="learn.reserving.domain.ReservationService">
+        <constructor-arg ref="guestRepository"/>
+        <constructor-arg ref="hostRepository"/>
+        <constructor-arg ref="reservationRepository"/>
+    </bean>
+    <bean id="guestService" class="learn.reserving.domain.GuestService">
+        <constructor-arg ref="guestRepository"/>
+    </bean>
+    <bean id="hostService" class="learn.reserving.domain.HostService">
+        <constructor-arg ref="hostRepository"/>
+    </bean>
+    <bean id="io" class="learn.reserving.ui.ConsoleIO"/>
+    <bean id="view" class="learn.reserving.ui.View">
+        <constructor-arg ref="io"/>
+    </bean>
+    <bean class="learn.reserving.ui.Controller">
+        <constructor-arg ref="reservationService"/>
+        <constructor-arg ref="guestService"/>
+        <constructor-arg ref="hostService"/>
+        <constructor-arg ref="view"/>
+    </bean>
+
+</beans>

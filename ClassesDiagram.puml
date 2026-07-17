@@ -1,0 +1,458 @@
+@startuml
+class learn.reserving.domain.ReservationServiceTest {
+- ReservationService service
+- ReservationRepositoryDouble reservationRepository
+- GuestRepositoryDouble guestRepository
+- HostRepositoryDouble hostRepository
+~ void setup()
+~ void add()
+~ void update()
+~ void delete()
+}
+
+
+class learn.reserving.domain.HostServiceTest {
+~ HostService service
+~ void setup()
+~ void findByLastName()
+~ void findByLastNameNoMatch()
+~ void addValid()
+~ void addInvalidEmail()
+~ void addInvalidPhone()
+~ void addInvalidState()
+~ void addInvalidRates()
+~ void updateValid()
+~ void updateNotFound()
+~ void updateInvalid()
+~ void deleteValid()
+~ void deleteNotFound()
+~ void deleteNull()
+}
+
+
+class learn.reserving.ui.Controller {
+- ReservationService reservationService
+- GuestService guestService
+- HostService hostService
+- View view
++ void run()
+- void runAppLoop()
+- void manageEntitiesLoop(ManageType)
+- void addGuest()
+- Guest getGuest()
+- void addHost()
+- void updateGuest()
+- void updateHost()
+- Host getHost()
+- void deleteGuest()
+- void deleteHost()
+- void deleteReservation()
+- void updateReservation()
+- void makeReservation()
+- void viewHost()
+}
+
+
+class learn.reserving.data.GuestRepositoryDouble {
++ {static} Guest GUEST
+- ArrayList<Guest> guests
++ List<Guest> findAll()
++ Guest findByUserID(int)
++ Guest findByEmail(String)
++ Guest add(Guest)
++ boolean update(Guest)
++ boolean delete(Guest)
+}
+
+
+class learn.reserving.data.ReservationRepositoryDouble {
+~ LocalDate start
+~ LocalDate end
+- ArrayList<Reservation> reservations
++ List<Reservation> findAll()
++ List<Reservation> findByHost(String)
++ Reservation add(Reservation,Host)
++ boolean update(Reservation,String)
++ boolean delete(Reservation,String)
+}
+
+
+class learn.reserving.App {
++ {static} void main(String[])
+}
+
+interface learn.reserving.data.ReservationRepository {
+~ List<Reservation> findAll()
+~ List<Reservation> findByHost(String)
+~ Reservation add(Reservation,Host)
+~ boolean update(Reservation,String)
+~ boolean delete(Reservation,String)
+}
+
+class learn.reserving.models.Host {
+- String id
+- String lastName
+- String email
+- String phone
+- String address
+- String city
+- String state
+- int postal_code
+- BigDecimal standard_rate
+- BigDecimal weekend_rate
++ String getId()
++ void setId(String)
++ String getLastName()
++ void setLastName(String)
++ String getEmail()
++ void setEmail(String)
++ String getPhone()
++ void setPhone(String)
++ String getAddress()
++ void setAddress(String)
++ String getCity()
++ void setCity(String)
++ String getState()
++ void setState(String)
++ BigDecimal getStandard_rate()
++ void setStandard_rate(BigDecimal)
++ int getPostal_code()
++ void setPostal_code(int)
++ BigDecimal getWeekend_rate()
++ void setWeekend_rate(BigDecimal)
+}
+
+
+class learn.reserving.domain.ReservationService {
+- ReservationRepository reservationRepository
+- GuestRepository guestRepository
+- HostRepository hostRepository
++ List<Reservation> findByHost(String)
++ Result<Reservation> add(Reservation,String)
++ Result<Reservation> update(Reservation,Host)
++ List<Reservation> findByHostAndGuest(String,String)
++ Result<Reservation> delete(Reservation,Host)
++ Host getHost(String)
++ BigDecimal calculateTotal(Host,LocalDate,LocalDate)
+- Result<Reservation> validate(Reservation,String)
+- Result<Reservation> validateNulls(Reservation)
+- void validateFields(Reservation,Result<Reservation>)
+- void validateOverlap(Reservation,String,Result<Reservation>)
+}
+
+
+class learn.reserving.domain.HostService {
+- HostRepository hostRepository
++ List<Host> findByLastName(String)
++ Result<Host> add(Host)
++ Result<Host> update(Host)
++ Result<Host> delete(Host)
+- String removeComma(String)
+}
+
+
+class learn.reserving.domain.Result {
+- T payload
++ T getPayload()
++ void setPayload(T)
+}
+
+
+class learn.reserving.data.ReservationFileRepositoryTest {
+~ {static} String SEED_PATH
+~ {static} String TEST_PATH
+~ {static} String HOST_ID
+~ LocalDate startDate
+~ LocalDate endDate
+~ {static} int NEXT_ID
+~ ReservationFileRepository reservationRepository
+~ void setUp()
+~ void findAll()
+~ void findByHost()
+~ void add()
+~ void update()
+~ void delete()
+}
+
+
+interface learn.reserving.data.HostRepository {
+~ List<Host> findAll()
+~ Host findByHostEmail(String)
+~ Host add(Host)
+~ boolean update(Host)
+~ boolean delete(Host)
+}
+
+class learn.reserving.data.HostFileRepositoryTest {
+~ {static} String SEED_PATH
+~ {static} String TEST_PATH
+~ HostFileRepository repository
+~ void setUp()
+~ void findAll()
+~ void findByHost()
+~ void add()
+~ void update()
+~ void delete()
+}
+
+
+interface learn.reserving.data.GuestRepository {
+~ List<Guest> findAll()
+~ Guest findByUserID(int)
+~ Guest findByEmail(String)
+~ Guest add(Guest)
+~ boolean update(Guest)
+~ boolean delete(Guest)
+}
+
+class learn.reserving.data.DataException {
+}
+class learn.reserving.ui.ConsoleIO {
+- {static} String INVALID_NUMBER
+- {static} String NUMBER_OUT_OF_RANGE
+- {static} String REQUIRED
+- {static} String INVALID_DATE
+- Scanner scanner
+- DateTimeFormatter formatter
++ void print(String)
++ void println(String)
++ void printf(String,Object)
++ String readString(String)
++ String readRequiredString(String)
++ double readDouble(String)
++ double readDouble(String,double,double)
++ int readInt(String)
++ int readInt(String,int,int)
++ boolean readBoolean(String)
++ LocalDate readLocalDate(String)
++ BigDecimal readBigDecimal(String)
++ BigDecimal readBigDecimal(String,BigDecimal,BigDecimal)
+}
+
+
+class learn.reserving.domain.Response {
+- ArrayList<String> messages
++ boolean isSuccess()
++ List<String> getErrorMessages()
++ void addErrorMessage(String)
+}
+
+
+class learn.reserving.ui.View {
+- ConsoleIO io
++ MenuOption selectMenuOption(MenuOption)
++ Guest makeGuest()
++ Host makeHost()
++ Guest updateGuest(Guest)
++ Host updateHost(Host)
++ String getUserEmail()
++ String getHostEmail()
++ Reservation getResInfo()
++ int getReservationId()
++ Reservation getUpdatedReservationInfo()
++ boolean confirmUpdate(Reservation)
++ String getGuestNamePrefix()
++ String getHostNamePrefix()
++ Guest chooseGuest(List<Guest>)
++ Host chooseHost(List<Host>)
++ String getGuestEmail()
++ int getReservationIdToDelete()
++ void displayHeader(String)
++ void displayException(Exception)
++ boolean confirmReservation(Reservation)
++ void enterToContinue()
++ boolean confirmDelete(Reservation)
++ void displayReservations(List<Reservation>)
++ void displayStatus(boolean,String)
++ void displayStatus(boolean,List<String>)
+}
+
+
+class learn.reserving.data.HostRepositoryDouble {
++ {static} Host HOST
+- ArrayList<Host> hosts
++ List<Host> findAll()
++ Host findByHostEmail(String)
++ Host add(Host)
++ boolean update(Host)
++ boolean delete(Host)
+}
+
+
+class learn.reserving.data.ReservationFileRepository {
+- String directory
+- {static} String HEADER
+- String getDirectory(String)
++ List<Reservation> findAll()
++ List<Reservation> findByHost(String)
++ Reservation add(Reservation,Host)
++ boolean update(Reservation,String)
++ boolean delete(Reservation,String)
+- String serialize(Reservation)
+- Reservation deserialize(String[])
++ void writeAll(List<Reservation>,String)
+}
+
+
+enum learn.reserving.ui.MenuOption {
++  EXIT
++  VIEW_BY_HOST
++  MAKE
++  UPDATE
++  DELETE
++  MANAGE_GUESTS
++  MANAGE_HOSTS
++  ADD
++  MODIFY
++  REMOVE
+- int value
+- String message
+- boolean hidden
++ {static} MenuOption fromValue(int)
++ int getValue()
++ String getMessage()
++ boolean isHidden()
+}
+
+
+class learn.reserving.domain.GuestService {
+- GuestRepository guestRepository
++ List<Guest> findByLastName(String)
++ Result<Guest> add(Guest)
++ Result<Guest> update(Guest)
++ Result<Guest> delete(Guest)
+- String removeComma(String)
+}
+
+
+class learn.reserving.data.GuestFileRepository {
+- String filePath
+- {static} String HEADER
++ List<Guest> findAll()
++ Guest findByUserID(int)
++ Guest findByEmail(String)
++ Guest add(Guest)
++ boolean update(Guest)
++ boolean delete(Guest)
+- String serialize(Guest)
+- Guest deserialize(String[])
+# void writeAll(List<Guest>)
+}
+
+
+class learn.reserving.models.Guest {
+- int id
+- String firstName
+- String lastName
+- String email
+- String phone
+- String state
++ int getId()
++ void setId(int)
++ String getFirstName()
++ void setFirstName(String)
++ String getLastName()
++ void setLastName(String)
++ String getEmail()
++ void setEmail(String)
++ String getPhone()
++ void setPhone(String)
++ String getState()
++ void setState(String)
+}
+
+
+class learn.reserving.data.HostFileRepository {
+- {static} String HEADER
+- String filePath
++ List<Host> findAll()
++ Host findByHostEmail(String)
++ Host add(Host)
++ boolean update(Host)
++ boolean delete(Host)
+- Host deserialize(String[])
+- String serialize(Host)
+# void writeAll(List<Host>)
+}
+
+
+class learn.reserving.data.GuestFileRepositoryTest {
+~ {static} String SEED_PATH
+~ {static} String TEST_PATH
+~ {static} int NEXT_ID
+~ GuestFileRepository repository
+~ void setUp()
+~ void shouldFindAll()
+~ void findByUserID()
+~ void add()
+~ void update()
+~ void delete()
+}
+
+
+class learn.reserving.domain.GuestServiceTest {
+~ GuestService service
+~ void setup()
+~ void findByLastName()
+~ void findByLastNameNoMatch()
+~ void addValid()
+~ void addInvalidEmail()
+~ void addInvalidPhone()
+~ void addInvalidState()
+~ void addNullGuest()
+~ void updateValid()
+~ void updateNotFound()
+~ void updateInvalid()
+~ void deleteValid()
+~ void deleteNotFound()
+~ void deleteNull()
+}
+
+
+enum learn.reserving.ui.ManageType {
++  GUEST
++  HOST
+}
+
+class learn.reserving.models.Reservation {
+- int id
+- int guestID
+- String HostID
+- String guestName
+- String guestEmail
+- LocalDate startDate
+- LocalDate endDate
+- BigDecimal price
++ int getId()
++ void setId(int)
++ int getGuestID()
++ void setGuestID(int)
++ String getHostID()
++ void setHostID(String)
++ String getGuestName()
++ void setGuestName(String)
++ String getGuestEmail()
++ void setGuestEmail(String)
++ LocalDate getStartDate()
++ void setStartDate(LocalDate)
++ LocalDate getEndDate()
++ void setEndDate(LocalDate)
++ BigDecimal getPrice()
++ void setPrice(BigDecimal)
++ boolean equals(Object)
++ int hashCode()
++ String toString()
+}
+
+
+
+
+learn.reserving.data.GuestRepository <|.. learn.reserving.data.GuestRepositoryDouble
+learn.reserving.data.ReservationRepository <|.. learn.reserving.data.ReservationRepositoryDouble
+learn.reserving.domain.Response <|-- learn.reserving.domain.Result
+learn.reserving.data.Exception <|-- learn.reserving.data.DataException
+learn.reserving.data.HostRepository <|.. learn.reserving.data.HostRepositoryDouble
+learn.reserving.data.ReservationRepository <|.. learn.reserving.data.ReservationFileRepository
+learn.reserving.data.GuestRepository <|.. learn.reserving.data.GuestFileRepository
+learn.reserving.data.HostRepository <|.. learn.reserving.data.HostFileRepository
+@enduml
