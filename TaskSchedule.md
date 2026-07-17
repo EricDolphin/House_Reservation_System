@@ -1,0 +1,21 @@
+| #  | Task                                                                               | Estimate | Done When...                                                        | Expected Complete | Actual Complete  |
+|----|------------------------------------------------------------------------------------|----------|---------------------------------------------------------------------|-------------------|------------------|
+| 1  | Create Schedules and Diagrams                                                      | 1 hr     | all files are created and filled out                                | Week 1 Monday     | Week 1 Monday    |
+| 2  | Create Structure for project                                                       | 30 mins  | All modules created with all Class,Interface, etc files existing    | Week 1 Tuesday    | Week 1 Tuesday   |
+| 3  | Define all required model classes                                                  | 1 hr     | All classes have all required variables, getters, and setters       | Week 1 Tuesday    | Week 1 Tuesday   |
+| 4  | Implement GuestFileRepository: findAll                                             | 1 hr     | Reads guests.csv correctly                                          | Week 1 Wednesday  | Week 1 Wednesday |
+| 5  | Write tests for GuestFileRepository                                                | 30 mins  | All tests pass                                                      | Week 1 Wednesday  | Week 1 Wednesday |
+| 6  | Implement HostFileRepository: findAll                                              | 1 hr     | Reads hosts.csv correctly                                           | Week 1 Wednesday  | Week 1 Wednesday |
+| 7  | Write tests for HostFileRepository                                                 | 30 mins  | All tests pass                                                      | Week 1 Wednesday  | Week 1 Wednesday |
+| 8  | Implement ReservationFileRepository and all features(findByHost/add/update/delete) | 3 hrs    | All features work and passes all tests                              | Week 1 Thursday   | Week 1 Friday    |
+| 9  | Implement ReservationService add (validate add)                                    | 1.5 hrs  | Passes all tests and correctly validates input                      | Week 2 Sunday     | Week 1 Saturday  |
+| 10 | Implement ReservationService update and cancel                                     | 1.5 hrs  | Passes all tests and correctly works                                | Week 2 Sunday     | Week 1 Saturday  |
+| 11 | Implement UI Main Menu and Reservations Menu                                       | 1.5 hrs  | Properly displays menus and messages for both                       | Week 2 Sunday     | Week 1 Saturday  |
+| 12 | Implement UI Make, Update, Cancel                                                  | 2 hrs    | All options correctly work in full and loop back to the menu        | Week 2 Sunday     | Week 2 Monday    |
+| 13 | Configure Spring Dependency Injection                                              | 1 hr     | Application runs via Spring                                         | Week 2 Sunday     | Week 1 Saturday  |
+| 14 | Fully Implement Guest Features                                                     | 3 hrs    | Add, update, and cancel all function correctly and pass tests       | Week 2 Tuesday    | Week 2 Wednesday |
+| 15 | Fully Implement Host Features                                                      | 3 hrs    | Host features all work properly and pass tests                      | Week 2 Wednesday  | Week 2 Thursday  |
+| 16 | Final Review and bug fixing                                                        | 2 hrs    | Everything works and no tests fail. Remove any unused or extra code | Week 2 Thursday   |                  |
+| 17 |                                                                                    |          |                                                                     |                   |                  |
+| 18 |                                                                                    |          |                                                                     |                   |                  |
+

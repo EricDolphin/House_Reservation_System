@@ -1,0 +1,17 @@
+@startuml
+actor User
+participant Controller
+participant MenuOption
+participant GuestRepository
+participant ReservationRepository
+
+User -> Controller
+Controller -> MenuOption
+MenuOption --> Controller
+Controller -> GuestRepository
+GuestRepository --> Controller
+Controller -> ReservationService
+ReservationService --> ReservationRepository
+ReservationRepository --> ReservationService
+ReservationService --> Controller
+@enduml

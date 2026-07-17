@@ -1,0 +1,10 @@
+@startuml
+Actor User
+participant Controller
+participant MenuOption
+
+User -> Controller
+Controller -> MainMenuOption
+MenuOption --> Controller
+
+@enduml
